@@ -233,13 +233,11 @@ def residuals_overlay(runs, outdir):
         print("Residual overlay: no fit has counts_spectrum.csv, skipped")
         return
     fig, ax = plt.subplots(figsize=(9, 4.5))
-    n = len(present)
-    for i, (folder, label, colour) in enumerate(present):
+    for folder, label, colour in present:
         table = np.genfromtxt(folder / "counts_spectrum.csv", delimiter=",", names=True)
+        # Every fit at its energy-bin centres, so the points of one bin line up.
         energy = table["energy_MeV"]
-        # Small horizontal offsets so the error bars of the fits do not overlap.
-        shift = 10 ** (0.012 * (i - (n - 1) / 2))
-        ax.errorbar(energy * shift, table["frac_resid"], yerr=table["frac_resid_err"], ls="",
+        ax.errorbar(energy, table["frac_resid"], yerr=table["frac_resid_err"], ls="",
                     marker="s", ms=5, color=colour, capsize=2, label=label)
     ax.axhline(y=0, ls="-", color="grey", lw=1)
     ax.set_xscale("log")
