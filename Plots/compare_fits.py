@@ -63,6 +63,10 @@ BUBBLES_REFERENCE_LABEL = "Ackermann+17"
 # Y range of the Loop I overlay.
 LOOPI_YLIM = (1e-6, 1e-3)
 
+# Y range of the bubbles overlay (both panels; same units as the plot).
+# None keeps the compare_bubbles default (3e-9, 8e-7).
+BUBBLES_YLIM = None
+
 # Loop I results to compare with (files in compare_loopI/reference/).
 # and their legend labels.
 LOOPI_REFERENCES = {
@@ -179,6 +183,8 @@ def bubbles_overlay(runs, outdir):
             energy, sed = cb.load_fit_spectrum(folder / f"bubbles_{tag}_flux.dat")
             ax.plot(energy, sed, color=colour, lw=2.5, label=label)
         ax.legend(fontsize=LEGEND_SIZE, frameon=False, loc="lower right")
+    if BUBBLES_YLIM is not None:
+        axes[0].set_ylim(*BUBBLES_YLIM)  # shared y axis: sets both panels
     _save(fig, outdir, "bubbles_overlay")
 
 
